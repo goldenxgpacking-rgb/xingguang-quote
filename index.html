@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>âš¡ XINGGUANG PACKING - Instant Quote</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Noto Sans SC', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh; 
+            padding: 20px;
+            animation: gradientShift 10s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* ===== LOADING ANIMATION ===== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 0.5s ease 1s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; pointer-events: none; }
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ===== MAIN CONTAINER ===== */
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 25px; 
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== HEADER ===== */
+        .header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            padding: 40px 30px; 
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20%, 20%); }
+        }
+        
+        .header h1 { 
+            font-size: 2.8em; 
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== CONTENT ===== */
+        .content { 
+            padding: 50px 40px; 
+        }
+        
+        .section { 
+            margin-bottom: 40px;
+            animation: fadeIn 0.6s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title { 
+            font-size: 1.5em; 
+            color: #667eea; 
+            margin-bottom: 20px; 
+            padding-bottom: 12px; 
+            border-bottom: 3px solid #f0f0f0;
+            font-weight: 600;
+        }
+        
+        /* ===== INPUT GROUP ===== */
+        .input-group { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 25px; 
+        }
+        
+        .input-item { 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        .input-item label { 
+            font-weight: 600; 
+            margin-bottom: 10px; 
+            color: #333;
+            font-size: 0.95em;
+        }
+        
+        .input-item input { 
+            padding: 14px 16px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 12px; 
+            font-size: 1em; 
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .input-item input:focus { 
+            outline: none; 
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* ===== LAYER OPTIONS ===== */
+        .layer-options { 
+            display: flex; 
+            gap: 20px; 
+            margin-bottom: 25px; 
+        }
+        
+        .layer-btn { 
+            flex: 1; 
+            padding: 20px; 
+            border: 3px solid #e0e0e0; 
+            border-radius: 15px; 
+            background: white; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            text-align: center; 
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .layer-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .layer-btn:hover::before {
+            left: 100%;
+        }
+        
+        .layer-btn:hover { 
+            border-color: #667eea; 
+            background: #f8f9ff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .layer-btn.active { 
+            border-color: #667eea; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .layer-btn div {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .layer-btn small {
+            opacity: 0.8;
+        }
+        
+        /* ===== PRICE DISPLAY ===== */
+        .price-display { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            text-align: center; 
+            margin: 40px 0;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .price-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmerReverse 4s ease-in-out infinite;
+        }
+        
+        @keyframes shimmerReverse {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20%, -20%); }
+        }
+        
+        .price-display h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .price-mmk { 
+            font-size: 4em; 
+            font-weight: bold; 
+            margin: 20px 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            animation: countUp 0.5s ease;
+        }
+        
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .price-note { 
+            font-size: 1em; 
+            opacity: 0.9; 
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        /* ===== CONTACT BUTTONS ===== */
+        .contact-buttons { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 20px; 
+            margin-top: 40px; 
+        }
+        
+        .contact-btn { 
+            padding: 18px 25px; 
+            border: none; 
+            border-radius: 15px; 
+            font-size: 1.15em; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            text-decoration: none; 
+            text-align: center; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .contact-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .contact-btn:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .contact-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .btn-whatsapp { 
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white; 
+            display: none;
+        }
+        
+        .btn-phone { 
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white; 
+        }
+        
+        .btn-email { 
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white; 
+        }
+        
+        .btn-messenger { 
+            background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+            color: white; 
+        }
+        
+        /* ===== INFO BOX ===== */
+        .info-box { 
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px; 
+            border-radius: 15px; 
+            margin-top: 25px; 
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .info-box:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .info-box h4 { 
+            color: #667eea; 
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .info-box ul { 
+            list-style: none; 
+            padding-left: 0; 
+        }
+        
+        .info-box li { 
+            padding: 8px 0; 
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .info-box li::before { 
+            content: "âœ“"; 
+            color: #25D366; 
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .info-box p {
+            padding: 8px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .info-box strong {
+            color: #333;
+        }
+        
+        /* ===== BACK TO TOP BUTTON ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            z-index: 1000;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .price-mmk {
+                font-size: 2.5em;
+            }
+            
+            .contact-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .layer-options {
+                flex-direction: column;
+            }
+        }
+        
+        /* ===== SMOOTH SCROLL ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>âš¡ Instant Quote</h1>
+            <p>XINGGUANG PACKING Co.,Ltd. - Professional Corrugated Boxes</p>
+        </div>
+        
+        <div class="content">
+            <!-- Dimension Input -->
+            <div class="section">
+                <div class="section-title">ðŸ“ Box Dimensions (cm)</div>
+                <div class="input-group">
+                    <div class="input-item">
+                        <label>Length (L) - cm</label>
+                        <input type="number" id="length" placeholder="e.g., 58" step="0.1" oninput="calculatePrice()">
+                    </div>
+                    <div class="input-item">
+                        <label>Width (W) - cm</label>
+                        <input type="number" id="width" placeholder="e.g., 38" step="0.1" oninput="calculatePrice()">
+                    </div>
+                    <div class="input-item">
+                        <label>Height (H) - cm</label>
+                        <input type="number" id="height" placeholder="e.g., 30" step="0.1" oninput="calculatePrice()">
+                    </div>
+                    <div class="input-item">
+                        <label>Quantity</label>
+                        <input type="number" id="quantity" placeholder="e.g., 500" value="1" min="1" oninput="calculatePrice()">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Layer Type -->
+            <div class="section">
+                <div class="section-title">ðŸ“¦ Corrugated Type</div>
+                <div class="layer-options">
+                    <div class="layer-btn active" onclick="selectLayer('5-layer', this)">
+                        <div>5-Layer</div>
+                        <small>Strong & Durable</small>
+                    </div>
+                    <div class="layer-btn" onclick="selectLayer('3-layer', this)">
+                        <div>3-Layer</div>
+                        <small>Economic Choice</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Price Display -->
+            <div class="price-display">
+                <h3>ðŸ’° á€…á€»á€±á€¸á€”á€¾á€¯á€”á€ºá€¸ (Price)</h3>
+                <div class="price-mmk" id="priceMmk" style="font-size: 3.5em; font-weight: bold; margin: 15px 0;">0 MMK</div>
+                <div class="price-note">á€á€…á€ºá€–á€±á€¬á€„á€·á€ºá€œá€»á€¾á€„á€º (Per Box) | MOQ: 300</div>
+            </div>
+            
+            <!-- Contact Buttons -->
+            <div class="section">
+                <div class="section-title">ðŸ“ž Contact Us Instantly</div>
+                <div class="contact-buttons">
+                    <a class="contact-btn btn-whatsapp" href="#" id="whatsappLink">
+                        ðŸ“± WhatsApp
+                    </a>
+                    <a class="contact-btn btn-phone" href="tel:09951888858">
+                        ðŸ“ž Call Now
+                    </a>
+                    <a class="contact-btn btn-email" href="#" id="emailLink">
+                        âœ‰ï¸ Email
+                    </a>
+                    <a class="contact-btn btn-messenger" href="https://m.me/xgcartonbox" target="_blank">
+                        ðŸ’¬ Messenger
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Company Info -->
+            <div class="info-box">
+                <h4>ðŸ­ Why Choose XINGGUANG PACKING?</h4>
+                <ul>
+                    <li>150+ Professional Staff</li>
+                    <li>20 Delivery Trucks</li>
+                    <li>Monthly Capacity: $200,000</li>
+                    <li>3-4 Days Delivery</li>
+                    <li>Minimum Order: 300 Boxes</li>
+                    <li>Payment: Cash on Delivery</li>
+                </ul>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>ðŸ“± Contact Information</h4>
+                <p><strong>Phone:</strong> 09-951888858 / 09-978881518 / 09-971987158 / 09-9401888886</p>
+                <p><strong>Email:</strong> xingguangpacking@gmail.com / goldenxgpacking@gmail.com</p>
+                <p><strong>Address:</strong> No.6 B, Pantawon U Shwe Bin Street, Shwe Lin Ban Zone, Hlaing Thar Yar, Yangon, Myanmar</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">â†‘</button>
+    
+    <script>
+        let selectedLayer = '5-layer';
+        const EXCHANGE_RATE = 4500;
+        const PRICE_5_LAYER = 0.46; // USD per square meter
+        const PRICE_3_LAYER = 0.35; // USD per square meter
+        
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function selectLayer(layer, element) {
+            selectedLayer = layer;
+            document.querySelectorAll('.layer-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            calculatePrice();
+        }
+        
+        function calculatePrice() {
+            const L = parseFloat(document.getElementById('length').value) || 0;
+            const W = parseFloat(document.getElementById('width').value) || 0;
+            const H = parseFloat(document.getElementById('height').value) || 0;
+            const qty = parseInt(document.getElementById('quantity').value) || 1;
+            
+            if (L === 0 || W === 0 || H === 0) {
+                document.getElementById('priceMmk').textContent = '0 MMK';
+                updateContactLinks(0, 0, 0);
+                return;
+            }
+            
+            // âœ… CORRECT FORMULA: (L+W+5) Ã— (W+H+3) Ã— 2 Ã· 6452 Ã— unit_price
+            const area = (L + W + 5) * (W + H + 3) * 2 / 6452;
+            
+            // Calculate price based on layer type
+            const pricePerSqM = selectedLayer === '5-layer' ? PRICE_5_LAYER : PRICE_3_LAYER;
+            const unitPriceUsd = area * pricePerSqM;
+            const totalUsd = unitPriceUsd * qty;
+            const totalMmk = totalUsd * EXCHANGE_RATE;
+            
+            // Update display - only show MMK with animation
+            const priceElement = document.getElementById('priceMmk');
+            priceElement.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                priceElement.textContent = totalMmk.toLocaleString() + ' MMK';
+                priceElement.style.transform = 'scale(1)';
+            }, 150);
+            
+            // Update contact links
+            updateContactLinks(totalUsd, totalMmk, qty);
+        }
+        
+        function updateContactLinks(totalUsd, totalMmk, qty) {
+            const L = document.getElementById('length').value || 0;
+            const W = document.getElementById('width').value || 0;
+            const H = document.getElementById('height').value || 0;
+            
+            const message = 'New Inquiry from XINGGUANG PACKING Website%0A%0A' +
+                           'Dimensions: ' + L + 'cm x ' + W + 'cm x ' + H + 'cm%0A' +
+                           'Type: ' + selectedLayer + '%0A' +
+                           'Quantity: ' + qty + '%0A' +
+                           'Total Price: $' + totalUsd.toFixed(2) + ' USD / ' + totalMmk.toLocaleString() + ' MMK%0A%0A' +
+                           'Please contact me for order.';
+            
+            // WhatsApp link (using first phone number)
+            document.getElementById('whatsappLink').href = 'https://wa.me/95951888858?text=' + message;
+            
+            // Email link
+            const emailSubject = 'Inquiry - ' + L + 'x' + W + 'x' + H + 'cm ' + selectedLayer + ' Box';
+            const emailBody = 'Dear XINGGUANG PACKING,%0A%0A' +
+                            'I would like to inquire about your corrugated boxes:%0A%0A' +
+                            'Dimensions: ' + L + ' x ' + W + ' x ' + H + ' cm%0A' +
+                            'Type: ' + selectedLayer + '%0A' +
+                            'Quantity: ' + qty + '%0A' +
+                            'Total Price: $' + totalUsd.toFixed(2) + ' USD / ' + totalMmk.toLocaleString() + ' MMK%0A%0A' +
+                            'Please contact me to discuss further.%0A%0A' +
+                            'Best regards';
+            document.getElementById('emailLink').href = 'mailto:xingguangpacking@gmail.com?subject=' + emailSubject + '&body=' + emailBody;
+        }
+        
+        // Initialize
+        calculatePrice();
+    </script>
+</body>
+</html>
